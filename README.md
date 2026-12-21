@@ -24,8 +24,10 @@ The screenshots show sample data.
 - Opens inside Home Assistant from the sidebar; Home Assistant checks the sign-in.
 - **Device labels:** pick a device or an entity and get a label with its name, IP and MAC address and a QR code. Reads
   from Home Assistant only, never changes anything, needs no token.
-- **Prints** on a Brother QL plugged into the Home Assistant device, or passes print jobs on to another installation
-  that has the printer (option **Print server**).
+- **Prints** on a Brother QL plugged into the Home Assistant device, on a network printer (LAN / Wi-Fi), or passes
+  print jobs on to another installation that has the printer (option **Print server**).
+- **18 printer models** from the QL-500 to the QL-1115NWB:
+  [list of printers and rolls](https://github.com/Z30-Z30/labelwerk/blob/main/docs/printers.md).
 - 35 templates, saved labels in tabs, more than 80 code types, a scanner for existing codes.
 - Sets the printer's auto power-off time, so it stays reachable.
 - German, English, French, Italian, Spanish, Portuguese, Dutch and Japanese.
@@ -45,6 +47,10 @@ Needs Home Assistant OS or Supervised (amd64 or aarch64).
 **Plugged into the Home Assistant device:** nothing to set up. Switch it on, choose the roll that is in the printer
 under **Label** in the editor, and print.
 
+**In the network** (a model with LAN or Wi-Fi): no cable is needed. In the editor open **Settings → Printer**, enter
+the printer's address under **Network printer (LAN / Wi-Fi)** and choose its model. To offer printers to everybody,
+list them under **Configuration → Network printers**.
+
 **Plugged into another machine** (a NAS, an Unraid server, a Raspberry Pi):
 
 1. Run Labelwerk there as a container
@@ -54,10 +60,10 @@ under **Label** in the editor, and print.
    `http://192.168.1.20:8080`.
 3. Save and restart the app.
 
-![Printer settings with the auto power-off time](https://raw.githubusercontent.com/Z30-Z30/labelwerk/main/docs/screenshots/printer-settings.png)
+![Printer settings: the server's printers, a network printer by its address, the model](https://raw.githubusercontent.com/Z30-Z30/labelwerk/main/docs/screenshots/printer-settings.png)
 
 A QL printer switches itself off after an hour without a job. **Settings → Printer → Auto power-off** in the editor
-changes that time or switches it off; the value is stored in the printer.
+changes that time or switches it off; the value is stored in the printer (over USB only).
 
 ## More
 
@@ -66,7 +72,8 @@ changes that time or switches it off; the value is stored in the printer.
 - Changes: [labelwerk/CHANGELOG.md](labelwerk/CHANGELOG.md).
 - Source, issues and the Docker and Unraid variants: https://github.com/Z30-Z30/labelwerk
 
-Developed and tested with a QL-700; other QL models can be selected but have not been tested.
+Developed and tested with a QL-700. The other 17 QL models get the print job their documentation asks for, but nobody
+has printed on them with Labelwerk yet; reports are welcome.
 Not affiliated with Brother Industries.
 
 ## Licence
